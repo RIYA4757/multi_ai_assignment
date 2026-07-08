@@ -178,29 +178,46 @@ async def main():
 
     log("Sending request to all LLMs")
 
-    openai,gemini,groq=await asyncio.gather(
-
+    results = await asyncio.gather(
         ask_openai(question),
-
         ask_gemini(question),
+        ask_groq(question),
+        return_exceptions=True
+)
 
-        ask_groq(question)
+    openai, gemini, groq = results
 
-    )
+    if isinstance(openai, Exception):
+        openai = f"Error from OpenAI : {openai}"
+
+    if isinstance(gemini, Exception):
+        gemini = f"Error from GEMINI : {gemini}"
+
+    if isinstance(groq, Exception):
+        groq = f"Error FROM GROQ : {groq}"
 
     log("Responses received from all the models.")
     
-    final=await judge(
+    answers = []
 
-        question,
+    if not openai.startswith("Error"):
+        answers.append(openai)
 
-        openai,
+    if not gemini.startswith("Error"):
+        answers.append(gemini)
 
-        gemini,
+    if not groq.startswith("Error"):
+        answers.append(groq)
 
-        groq
-
+    if len(answers) >= 2:
+        final = await judge(
+            question,
+            openai,
+            gemini,
+            groq
     )
+    else:
+        final = "Unable to generate the final answer because multiple providers failed."
 
     print("\n" + "=" * 60)
     print("QUESTION")
