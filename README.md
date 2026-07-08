@@ -2,6 +2,12 @@
 
 A CLI-based Python application that queries multiple Large Language Models (LLMs) simultaneously and generates a single high-quality refined answer using the self-consistency technique.
 
+## Demo
+
+Bleow is a sample execution of this CLI based application.
+
+![Demo] (demo/demo.png)
+
 ## Project Overview
 
 This project demonstrates how multiple AI models can work together to produce a better response. Instead of depending on a single model, the application sends the same question to OpenAI, Gemini, and Groq in parallel. Their responses are then analyzed by a judge model, which compares them and generates one final synthesized answer.
